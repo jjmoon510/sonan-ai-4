@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="강릉의 50~60대 이웃과 함께 스마트폰으로 AI를 쉽게 배우는 손안의 AI 교육멘토입니다.">
+  <title>손안의 AI | 강릉 AI 교육멘토</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --sprout: #39865A;
+      --sun: #F2B134;
+      --ink: #173B29;
+      --muted: #496054;
+      --line: #DDE9E0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fff; color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      -webkit-text-size-adjust: 100%; line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; min-height: 86px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 800; letter-spacing: -.05em; white-space: nowrap; }
+    .brand img { width: 54px; height: 54px; object-fit: contain; }
+    .place { font-size: 16px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      gap: clamp(36px, 6vw, 76px); align-items: center; padding-block: 72px 64px;
+      min-height: min(660px, calc(100vh - 86px));
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+      color: #286446; font-size: 18px; font-weight: 800;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 5px; border-radius: 5px; background: var(--sun); flex-shrink: 0; }
+    h1 {
+      font-size: clamp(37px, 4.3vw, 60px); margin: 0; font-weight: 850;
+      line-height: 1.28; letter-spacing: -.062em; word-break: keep-all;
+    }
+    h1 .highlight { color: var(--sprout); }
+    .description { color: var(--muted); font-size: 21px; line-height: 1.68; margin: 23px 0 31px; word-break: keep-all; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .action {
+      display: inline-flex; justify-content: center; align-items: center; gap: 14px;
+      min-height: 62px; padding: 12px 24px; border-radius: 12px;
+      border: 2px solid transparent; font: inherit; font-size: 21px; font-weight: 800;
+      line-height: 1.35; white-space: nowrap; cursor: pointer; text-decoration: none;
+    }
+    .primary { background: var(--sprout); color: #fff; }
+    .secondary { background: var(--sun); color: var(--ink); }
+    .contact-action { flex-direction: column; gap: 2px; }
+    .contact-number { font-size: 18px; font-weight: 750; }
+    .course-summary { margin: 15px 0 0; color: var(--ink); font-size: 18px; font-weight: 800; word-break: keep-all; }
+    .action:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .arrow { font-size: 25px; line-height: 1; font-weight: 500; }
+    figure {
+      margin: 0; border: 1px solid var(--line); border-bottom: 5px solid var(--sun);
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(23,59,41,.09);
+    }
+    .portrait { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+    figcaption { padding: 20px 24px; }
+    .role { font-size: 22px; font-weight: 800; margin: 0 0 4px; letter-spacing: -.035em; word-break: keep-all; }
+    .caption { color: var(--muted); font-size: 17px; margin: 0; word-break: keep-all; }
+    @media (max-width: 800px) {
+      .container { width: calc(100% - 40px); }
+      .header-inner { min-height: 70px; gap: 8px; }
+      .brand { font-size: 22px; gap: 7px; }
+      .brand img { width: 43px; height: 43px; }
+      .place { font-size: 15px; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 26px; min-height: 0; padding-block: 28px 30px; }
+      .eyebrow { font-size: 17px; margin-bottom: 13px; }
+      h1 { font-size: clamp(32px, 8.4vw, 47px); line-height: 1.27; }
+      .description { font-size: 19px; line-height: 1.55; margin: 17px 0 23px; }
+      .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .action { width: 100%; min-height: 58px; font-size: 21px; }
+      figure { display: grid; grid-template-columns: minmax(110px, 39%) minmax(0, 1fr); align-items: center; border-radius: 17px; }
+      .portrait { aspect-ratio: 4 / 5; object-position: center 28%; }
+      figcaption { padding: 13px 14px; }
+      .role { font-size: 19px; }
+      .caption { font-size: 16px; line-height: 1.55; }
+    }
+    @media (max-width: 350px) {
+      .container { width: calc(100% - 32px); }
+      .place { font-size: 14px; }
+      h1 { font-size: 29px; }
+      .hero { padding-top: 20px; gap: 18px; }
+      .eyebrow { margin-bottom: 10px; }
+      .description { font-size: 18px; margin: 14px 0 18px; }
+      .actions { gap: 8px; }
+    }
+
+    /* 포스터는 기존 첫 화면의 카드 크기를 유지하면서 잘리지 않도록 표시합니다. */
+    .portrait.poster { object-fit: contain; object-position: center; background: #F4FAF5; }
+    .poster-expand { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; font-size: 16px; font-weight: 800; color: #286446; text-underline-offset: 3px; }
+    .poster-expand:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .poster-dialog { width: min(94vw, 850px); max-height: 92vh; padding: 12px; border: 0; border-radius: 16px; color: var(--ink); background: white; overflow: auto; }
+    .poster-dialog::backdrop { background: rgba(10, 25, 17, .75); }
+    .poster-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .poster-dialog-header h2 { font-size: 20px; margin: 0; }
+    .poster-close { min-height: 44px; padding: 7px 14px; border: 1px solid var(--sprout); border-radius: 8px; background: #F4FAF5; color: var(--ink); font-size: 18px; font-weight: 800; cursor: pointer; }
+    .poster-dialog img { width: 100%; height: auto; }
+    .content-section {
+      padding-block: 58px; border-top: 1px solid var(--line);
+    }
+    .section-title {
+      font-size: clamp(29px, 3.3vw, 39px); line-height: 1.3;
+      letter-spacing: -.045em; margin: 0 0 24px; font-weight: 850;
+    }
+    .about-card {
+      display: grid; grid-template-columns: 148px minmax(0, 1fr);
+      gap: 28px; align-items: center; padding: 24px;
+      background: #F4FAF5; border: 1px solid var(--line); border-radius: 18px;
+    }
+    .profile-icon {
+      width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+      border-radius: 14px; display: block;
+    }
+    .about-copy {
+      margin: 0; font-size: clamp(19px, 2.2vw, 23px);
+      line-height: 1.75; word-break: keep-all;
+    }
+    .course-heading {
+      font-size: clamp(22px, 2.6vw, 30px); font-weight: 800;
+      line-height: 1.4; letter-spacing: -.035em; margin: 0 0 20px;
+      word-break: keep-all;
+    }
+    .course-facts {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; margin: 0 0 26px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 16px; background: #F4FAF5;
+    }
+    .course-facts div { min-width: 0; }
+    .course-facts dt { color: var(--muted); font-size: 17px; font-weight: 700; }
+    .course-facts dd { margin: 3px 0 0; font-size: 21px; font-weight: 750; word-break: keep-all; overflow-wrap: anywhere; }
+    .application-note { margin: 12px 0 0; font-size: 17px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+    .result-note { margin: 24px 0 0; padding: 17px 20px; border-left: 5px solid var(--sun); background: #FFFAEC; border-radius: 10px; font-size: 19px; word-break: keep-all; }
+    @media (max-width: 600px) {
+      .course-facts { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+      .course-facts dd { font-size: 20px; }
+    }
+    .lesson-list {
+      list-style: none; padding: 0; margin: 0; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .lesson {
+      min-height: 122px; display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; background: #fff;
+    }
+    .lesson-number {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 8px; padding: 3px 12px; background: var(--sun);
+      color: var(--ink); font-size: 17px; font-weight: 800;
+    }
+    .lesson-name { font-size: 23px; line-height: 1.45; font-weight: 800; color: var(--ink); word-break: keep-all; }
+    @media (max-width: 800px) {
+      .content-section { padding-block: 32px; }
+      .section-title { margin-bottom: 16px; }
+      .about-card { grid-template-columns: 1fr; gap: 15px; padding: 18px; }
+      .profile-icon { width: 112px; }
+      .about-copy { font-size: 19px; }
+      .lesson-list { grid-template-columns: 1fr; gap: 10px; }
+      .lesson { min-height: 76px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 15px; }
+      .lesson-number { flex-shrink: 0; }
+      .lesson-name { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="images/logo.png" alt="" width="54" height="54">
+        <span>손안의 AI</span>
+      </div>
+      <span class="place">강원도 강릉</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="intro">
+        <p class="eyebrow">강릉의 AI 교육멘토</p>
+        <h1 id="intro-heading">50~60대 이웃의<br>
+          <span class="highlight">스마트폰 AI 첫걸음을</span><br>
+          돕습니다</h1>
+        <p class="description">AI가 처음이어도 괜찮습니다.<br>스마트폰으로 쉽고 천천히 함께 배워요.</p>
+        <div class="actions" aria-label="교육 신청 및 문의">
+          <a id="apply-button" class="action primary" href="https://forms.gle/fQpgUQ3fwyhtWUm9A" target="_top">교육 신청하기 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="action secondary contact-action" href="tel:+82336608140" target="_top" aria-label="전화 문의하기: 033-660-8140"><span>문의하기</span><span class="contact-number">033-660-8140</span></a>
+        </div>
+        <p class="course-summary">무료 · 선착순 10명 · 90분씩 3차시</p>
+        <p class="application-note" id="apply-status" role="status">신청 기간: 2027년 3월 2일~5일 · 선착순 10명</p>
+        <p class="application-note">신청할 때 Google 계정 로그인이 필요합니다.</p>
+      </div>
+      <figure>
+        <img id="poster-thumbnail" class="portrait poster" src="images/poste.png" alt="손안의 AI 교육 모집 포스터. 교육: 2027년 3월 9일~23일, 장소: 강릉책문화센터, 신청: 3월 2일~5일, 결과: 3월 6일까지 문자 안내, 문의: 033-660-8140" width="900" height="1125">
+        <figcaption>
+          <p class="role">손안의 AI 교육멘토</p>
+          <p class="caption">강릉 이웃과 함께 배우는 생활 속 AI</p>
+          <a class="poster-expand" id="poster-expand" href="images/poste.png" target="_blank" rel="noopener noreferrer">포스터 크게 보기</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-heading">
+      <h2 class="section-title" id="about-heading">소개</h2>
+      <div class="about-card">
+        <img class="profile-icon" src="images/profile.png" alt="손안의 AI 교육멘토 프로필 사진" width="512" height="512">
+        <p class="about-copy">강릉에서 이웃과 함께 AI를 배우고 나눕니다. 어려운 말 없이, 한 단계씩 같이 해 봅니다.</p>
+      </div>
+    </section>
+    <section class="content-section" id="education" aria-labelledby="education-heading">
+      <h2 class="section-title" id="education-heading">교육</h2>
+      <h3 class="course-heading">스마트 폰으로 챗 GPT시작하고 동영상 편집하기</h3>
+      <dl class="course-facts">
+        <div><dt>교육 대상</dt><dd>강릉 지역 AI 초보 50~60대 주민</dd></div>
+        <div><dt>모집 인원</dt><dd>선착순 10명 (정원 충족 시 조기 마감)</dd></div>
+        <div><dt>교육 일정</dt><dd>2027년 3월 9일~23일</dd></div>
+        <div><dt>교육 장소</dt><dd>강릉책문화센터</dd></div>
+        <div><dt>교육 시간</dt><dd>3차시 · 차시당 90분</dd></div>
+        <div><dt>수강료</dt><dd>무료</dd></div>
+        <div><dt>교육 준비물</dt><dd>본인 스마트폰, 충전기(또는 보조배터리)</dd></div>
+        <div><dt>신청 기간</dt><dd>2027년 3월 2일~5일 (한국 시간)</dd></div>
+        <div><dt>결과 안내</dt><dd>3월 6일까지 문자 안내</dd></div>
+        <div><dt>교육 문의</dt><dd><a href="tel:+82336608140" target="_top" style="color:inherit">033-660-8140</a></dd></div>
+      </dl>
+      <ol class="lesson-list">
+        <li class="lesson"><span class="lesson-number">1차시</span><span class="lesson-name">ChatGPT에게 말로 묻기</span></li>
+        <li class="lesson"><span class="lesson-number">2차시</span><span class="lesson-name">좋은 질문 만들기와 사진으로 묻기</span></li>
+        <li class="lesson"><span class="lesson-number">3차시</span><span class="lesson-name">스마트폰으로 동영상 편집하기</span></li>
+      </ol>
+      <p class="result-note"><strong>신청 방법과 신청 후 안내</strong><br>Google 계정으로 로그인하여 계정당 한 번만 신청해 주세요. 이메일 주소는 선택 사항입니다.<br><br>신청 순서대로 유효 신청자 10명을 선정하며, 정원이 차면 신청 기간 중에도 조기 마감됩니다. 신청서를 제출하면 접수 완료 메시지가 표시되며, 접수 완료가 수강 확정을 뜻하지는 않습니다. 수강 확정 여부와 자세한 교육 일정은 2027년 3월 6일까지 신청하신 휴대전화 번호로 문자 안내해 드립니다.<br><br><strong>신청 내용 수정·취소</strong><br>잘못 입력했거나 신청을 취소하려면 <a href="tel:+82336608140" target="_top" style="color:inherit;font-weight:800;">033-660-8140</a>으로 전화해 주세요. 운영자가 확인한 뒤 처리합니다.</p>
+    </section>
+  </main>
+  <dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+    <div class="poster-dialog-header">
+      <h2 id="poster-dialog-title">교육 모집 포스터</h2>
+      <button class="poster-close" id="poster-close" type="button">닫기</button>
+    </div>
+    <img id="poster-large" alt="교육 모집 포스터 전체 보기">
+  </dialog>
+  <script>
+    (() => {
+      const posterLink = document.getElementById('poster-expand');
+      const posterDialog = document.getElementById('poster-dialog');
+      const posterImage = document.getElementById('poster-large');
+      const closePoster = document.getElementById('poster-close');
+      if (typeof posterDialog.showModal === 'function') {
+        posterLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          const thumb = document.getElementById('poster-thumbnail');
+          posterImage.src = thumb.src;
+          posterImage.alt = thumb.alt;
+          posterDialog.showModal();
+          closePoster.focus();
+        });
+        closePoster.addEventListener('click', () => posterDialog.close());
+        posterDialog.addEventListener('close', () => posterLink.focus());
+      }
+    })();
+    (() => {
+      const status = document.getElementById('apply-status');
+      // 신청 기간 안내만 갱신합니다. 링크는 항상 열리며, 실제 응답 접수는 구글폼에서 관리합니다.
+      const start = Date.parse('2027-03-02T00:00:00+09:00');
+      const end = Date.parse('2027-03-06T00:00:00+09:00');
+      function updateApplication() {
+        const now = Date.now();
+        const open = now >= start && now < end;
+        if (open) {
+          status.textContent = '신청 중 · 선착순 10명 · 3월 5일까지';
+        } else {
+          status.textContent = now < start
+            ? '3월 2일 신청 시작 · 3월 5일까지 · 선착순 10명 (신청 페이지 확인 가능)'
+            : '신청 기간이 종료되었습니다. 문의: 033-660-8140';
+        }
+      }
+      updateApplication();
+      window.addEventListener('pageshow', updateApplication);
+      document.addEventListener('visibilitychange', updateApplication);
+      setInterval(updateApplication, 15000);
+    })();
+  </script>
+</body>
+</html>
